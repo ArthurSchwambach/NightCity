@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Singularidade - Mapa Interativo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,
+    <svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22>
+      <text y=%22.9em%22 font-size=%2290%22>🅂</text>
+    </svg>">
+
+
+</head>
+<body>
+
+    <!-- Título da Página -->
+    <header class="header">
+        <h1 class="glitch">
+            <span>Night City</span>
+            Night City - Singularidade
+            <span>Night City</span>
+        </h1>
+        <p>Selecione um distrito para acessar os dados.</p>
+    </header>
+
+    <!-- Container Principal -->
+    <main class="main-container">
+        <!-- Mapa SVG de Night City -->
+        <div id="map-container">
+            <svg id="map-svg" viewBox="0 0 1000 1000">
+                <!-- Distritos redesenhados -->
+                <path id="watson" class="district" style="stroke: #F59E0B; color: #F59E0B;" d="M250 100 L500 80 L550 200 L450 300 L220 250 Z"></path>
+                <path id="city-center" class="district" style="stroke: #EF4444; color: #EF4444;" d="M450 300 L550 200 L650 350 L520 450 Z"></path>
+                <path id="westbrook" class="district" style="stroke: #EC4899; color: #EC4899;" d="M500 80 L750 100 L780 260 L650 350 L550 200 Z"></path>
+                <path id="heywood" class="district" style="stroke: #8B5CF6; color: #8B5CF6;" d="M220 250 L450 300 L520 450 L400 520 L200 400 Z"></path>
+                <path id="santo-domingo" class="district" style="stroke: #10B981; color: #10B981;" d="M200 400 L400 520 L500 680 L180 640 Z"></path>
+                <path id="pacifica" class="district" style="stroke: #3B82F6; color: #3B82F6;" d="M180 640 L500 680 L480 820 L150 780 Z"></path>
+                <path id="badlands" class="district" style="stroke: #6B7280; color: #6B7280;" d="M150 780 L480 820 L600 880 L950 850 L950 300 L780 260 L800 500 L600 700 L500 680 L180 640 Z"></path>
+
+                <!-- Marcadores de Locais Notáveis -->
+                <g id="location-markers">
+                    <!-- Watson -->
+                    <circle cx="350" cy="200" r="8" class="location-marker" data-district="watson" id="marker-afterlife" style="fill: #F59E0B;"></circle>
+                    <circle cx="420" cy="120" r="8" class="location-marker" data-district="watson" id="marker-tottentanz" style="fill: #F59E0B;"></circle>
+                    <circle cx="300" cy="220" r="8" class="location-marker" data-district="watson" id="marker-riot" style="fill: #F59E0B;"></circle>
+                    <circle cx="380" cy="260" r="8" class="location-marker" data-district="watson" id="marker-lizzies" style="fill: #F59E0B;"></circle>
+
+                    <!-- City Center -->
+                    <circle cx="560" cy="300" r="8" class="location-marker" data-district="city-center" id="marker-arasaka" style="fill: #EF4444;"></circle>
+                    <circle cx="600" cy="380" r="8" class="location-marker" data-district="city-center" id="marker-militech" style="fill: #EF4444;"></circle>
+                    <circle cx="520" cy="340" r="8" class="location-marker" data-district="city-center" id="marker-embassy" style="fill: #EF4444;"></circle>
+
+                    <!-- Westbrook -->
+                    <circle cx="700" cy="180" r="8" class="location-marker" data-district="westbrook" id="marker-kerry" style="fill: #EC4899;"></circle>
+                    <circle cx="720" cy="280" r="8" class="location-marker" data-district="westbrook" id="marker-clouds" style="fill: #EC4899;"></circle>
+
+                    <!-- Heywood -->
+                    <circle cx="320" cy="420" r="8" class="location-marker" data-district="heywood" id="marker-elcoyote" style="fill: #8B5CF6;"></circle>
+
+                    <!-- Santo Domingo -->
+                    <circle cx="350" cy="550" r="8" class="location-marker" data-district="santo-domingo" id="marker-powerplant" style="fill: #10B981;"></circle>
+
+                    <!-- Pacifica -->
+                    <circle cx="300" cy="700" r="8" class="location-marker" data-district="pacifica" id="marker-grandimperial" style="fill: #3B82F6;"></circle>
+
+                    <!-- Badlands -->
+                    <circle cx="800" cy="600" r="8" class="location-marker" data-district="badlands" id="marker-aldecaldos" style="fill: #6B7280;"></circle>
+                </g>
+            </svg>
+            <!-- Rótulo que segue o mouse -->
+            <div id="tooltip"></div>
+        </div>
+    </main>
+
+    <!-- Painel de Informações do Distrito -->
+    <aside id="info-panel">
+        <button id="close-panel">&times;</button>
+        <div id="info-content">
+            <!-- O conteúdo será inserido aqui pelo JavaScript -->
+        </div>
+    </aside>
+
+    <script src="script.js"></script>
+</body>
+</html>
